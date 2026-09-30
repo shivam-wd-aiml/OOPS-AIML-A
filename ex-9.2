@@ -1,0 +1,91 @@
+
+#include <iostream>
+#include <string>
+
+
+class ServiceRecord {
+private:
+    std::string serviceName;
+    double serviceCost;
+
+public:
+    ServiceRecord() {
+        serviceName = "General Inspection";
+        serviceCost = 0.0;
+    }
+
+    void readServiceInput() {
+        std::cout << "Enter Service Name: ";
+        std::getline(std::cin, serviceName);
+        std::cout << "Enter Service Cost ($): ";
+        std::cin >> serviceCost;
+    }
+
+    void displayRow() const {
+        std::cout <<serviceName << ":" << serviceCost << "\n";
+    }
+
+    double getCost() const {
+        return serviceCost;
+    }
+};
+
+class Vehicle {
+private:
+    std::string vehicleNumber;
+    std::string ownerName;
+    int serviceCount;
+    ServiceRecord* records; 
+
+public:
+
+    Vehicle(string vNum, string owner, int sCount) {
+        vehicleNumber = vNum;
+        ownerName = owner;
+        serviceCount = sCount;
+
+        records = new ServiceRecord[serviceCount];
+
+        for (int i = 0; i < serviceCount; i++) {
+            records[i].readServiceInput();
+        }
+    }
+
+    void printInvoice() const {
+
+        std::cout << "Vehicle Number : " << vehicleNumber << "\n";
+        std::cout << "Owner Name     : " << ownerName << "\n";
+        double totalBill = 0.0;
+        for (int i = 0; i < serviceCount; i++) {
+            records[i].displayRow();
+            totalBill += records[i].getCost(); 
+        }
+
+        std::cout << "TOTAL AMOUNT DUE: " << totalBill << "\n";
+    }
+
+    ~Vehicle() {
+        delete[] records; 
+    }
+};
+
+int main() {
+    string vNum, owner;
+    int sCount;
+
+    cout << "Enter Vehicle License Number: ";
+    getline(std::cin, vNum);
+    cout << "Enter Owner's Full Name: ";
+    getline(std::cin, owner);
+    cout << "Enter Number of Services Performed: ";
+    cin >> sCount;
+
+    Vehicle* myVehicle = new Vehicle(vNum, owner, sCount);
+
+    myVehicle->printInvoice();
+
+    delete myVehicle;
+    myVehicle = nullptr; 
+
+    return 0;
+}
